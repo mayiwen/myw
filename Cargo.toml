@@ -98,10 +98,7 @@ lib-features = []
 # Optional. Defaults to false.
 lib-default-features = false
 
-# [Optional] Hash frontend files (js/wasm/css) for cache-busting and write a
-# "hash.txt" (js:/wasm:/css:) next to the server binary. Defaults to false.
-#
-# Enabled for release/nginx deploys. For local dev (`cargo leptos watch`) the
-# hardcoded <Stylesheet href="/pkg/myw.css"> must resolve, so COMMENT OUT the
-# line below before running dev, then uncomment it again for release builds.
-# hash-files = true
+# [Optional] Hash the frontend files (js/wasm/css) content, append the hash to the
+# file names for cache-busting, and write a "hash.txt" (js:/wasm:/css:) next to the
+# server binary. Env: LEPTOS_HASH_FILES. Defaults to false.
+hash-files = true

@@ -57,20 +57,11 @@ By default, `cargo-leptos` uses `nightly` Rust, `cargo-generate`, and `sass`. If
 5. `npm install -g sass` - install `dart-sass` (should be optional in future
 
 ## Compiling for Release
-
-`Cargo.toml` keeps `hash-files = true` so release builds hash assets and write
-`hash.txt` for nginx cache-busting. Because the app hardcodes
-`<Stylesheet href="/pkg/myw.css">`, **comment out `hash-files = true` before
-running local dev (`cargo leptos watch`)**, then uncomment it for release:
-
 ```bash
-# dev  -> Cargo.toml: #hash-files = true   ; cargo leptos watch
-# release -> Cargo.toml: hash-files = true ; cargo leptos build --release
+cargo leptos build --release
 ```
 
-Will generate your server binary in `target/release`, a `hash.txt` (js:/wasm:/css:)
-next to it, and your hashed site package in `target/site`. nginx reads `hash.txt`
-to rewrite requests to the hashed filenames.
+Will generate your server binary in target/server/release and your site package in target/site
 
 ## Testing Your Project
 

@@ -1,4 +1,9 @@
 # mayiwen.com代码
 
+
+
+启动
+cargo leptos watch
+
 打包
-$env:LEPTOS_HASH_FILES="true"; cargo leptos build --release
+cargo leptos build --release
