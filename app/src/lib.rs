@@ -11,7 +11,7 @@ use crate::myw::tabset::{Tab, Tabset};
 use serde::{Deserialize, Serialize};
 // 明确指定 ServerFnError 的类型参数为 String（解决类型推导错误）
 use leptos::prelude::*;
-use leptos_meta::{provide_meta_context, MetaTags, Stylesheet, Title};
+use leptos_meta::{provide_meta_context, HashedStylesheet, MetaTags, Title};
 use leptos_router::{
     components::{ParentRoute, Route, Router, Routes},
     hooks::{use_location, use_navigate},
@@ -31,6 +31,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <AutoReload options=options.clone() />
+          <HashedStylesheet options=options.clone() />
           <HydrationScripts options />
           <MetaTags />
           <link rel="icon" href="favicon.ico" sizes="any" />
@@ -152,7 +153,6 @@ pub fn App() -> impl IntoView {
     // 3. 将 nav 逻辑存入全局信号（Box 封装成 trait 对象）
     global_nav.set(Some(Box::new(nav)));
     view! {
-      <Stylesheet id="leptos" href="/pkg/myw.css" />
       <Title text="马一文个人网站 mayiwen.com | 马一文 mayiwen | 建设纪录" />
       <div style="height: 100%" class="front_box">
         <div style="height: 40px">
