@@ -15,7 +15,7 @@ pub fn I() -> impl IntoView {
             <myw::Gap h=30/>
             <myw::Gap h=30/>
             <Button style="transform: scale(1.4); transform-origin: center" on_click=move |_| {
-                open_url("https://github.com/mayiwen/nuoruo_network_programming_framework");
+                open_url("https://github.com/mayiwen/nuoruo");
             }>了解更多</Button>
             <myw::Gap h=30/>
         </div>
