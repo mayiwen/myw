@@ -6,9 +6,8 @@ use crate::{
     util::open_url,
 };
 use leptos::prelude::*;
-pub mod client;
 pub mod component;
-pub mod firefox;
+pub mod framework;
 pub mod input;
 /// Renders the home page of your application.
 #[component]
@@ -22,10 +21,9 @@ pub fn I() -> impl IntoView {
         </div>
         <myw::Gap h=8/>
         <Tabset id=id>
-            <Tab slot id=0 title="自制组件".to_string()><component::I/></Tab>
-            <Tab slot id=1 title="客户端".to_string()><client::I/></Tab>
-            <Tab slot id=2 title="输入法".to_string()><input::I/></Tab>
-            <Tab slot id=3 title="火狐插件".to_string()><firefox::I/></Tab>
+            <Tab slot id=0 title="组件".to_string()><component::I/></Tab>
+            <Tab slot id=1 title="输入法".to_string()><input::I/></Tab>
+            <Tab slot id=2 title="框架".to_string()><framework::I/></Tab>
         </Tabset>
 
 
