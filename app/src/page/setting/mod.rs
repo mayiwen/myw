@@ -47,9 +47,9 @@ pub fn I() -> impl IntoView {
         <div style="text-align: center; word-break: break-all;" class="">   {current_token}</div>
         <myw::Gap/>
         <Tabset id=id>
-            <Tab slot id=0 title="首页标题".to_string()><title::I/></Tab>
-            <Tab slot id=1 title="首页链接".to_string()><link::I/></Tab>
-            <Tab slot id=2 title="api".to_string()><api_ssr::Date/></Tab>
+            <Tab slot id=0 title="标题".to_string()><title::I/></Tab>
+            <Tab slot id=1 title="链接".to_string()><link::I/></Tab>
+            <Tab slot id=2 title="接口".to_string()><api_ssr::Date/></Tab>
             <Tab slot id=3 title="组件".to_string()><component::I/></Tab>
             <Tab slot id=4 title="关于".to_string()><about::I/></Tab>
         </Tabset>

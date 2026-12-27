@@ -169,14 +169,14 @@ pub fn App() -> impl IntoView {
             >
               ""
             </Tab>
-            <Tab
-              slot
-              id=1
-              title="☰ 代码".to_string()
-              click=Callback::from(move || { nav("/code") })
-            >
-              ""
-            </Tab>
+            // <Tab
+            //   slot
+            //   id=1
+            //   title="☰ 代码".to_string()
+            //   click=Callback::from(move || { nav("/code") })
+            // >
+            //   ""
+            // </Tab>
             <Tab
               slot
               id=2
@@ -213,9 +213,10 @@ pub fn App() -> impl IntoView {
                 let path = location.pathname.get();
                 let trimmed_path = path.trim_start_matches('/').to_string();
                 set_router_active.set(trimmed_path.clone());
-                if trimmed_path == "code".to_string() {
-                  id.set(1);
-                } else if trimmed_path == "".to_string() {
+                //if trimmed_path == "code".to_string() {
+                //  id.set(1);
+                // } else
+                if trimmed_path == "".to_string() {
                   id.set(0)
                 } else if trimmed_path == "yueduqi".to_string() {
                   id.set(2)
@@ -230,7 +231,7 @@ pub fn App() -> impl IntoView {
             } <main>
               <Routes fallback=crate::page::not_found::I>
                 <Route path=StaticSegment("") view=crate::page::home::I />
-                <Route path=StaticSegment("code") view=crate::page::code::I />
+                // <Route path=StaticSegment("code") view=crate::page::code::I />
                 <Route path=StaticSegment("setting") view=crate::page::setting::I />
                 <ParentRoute path=StaticSegment("browser") view=crate::page::website::I>
                   <Route path=StaticSegment("") view=crate::page::website::Index />
